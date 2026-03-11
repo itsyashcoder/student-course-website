@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            background-color: #2c3e50;
+            padding: 15px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            padding: 40px;
+            display: flex;              /* ✅ Makes cards horizontal */
+            justify-content: center;    /* Center horizontally */
+            gap: 30px;                  /* Space between cards */
+            flex-wrap: wrap;            /* Responsive for small screen */
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            width: 280px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 15px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div>
+            <strong>Study Center - Student Panel</strong>
+        </div>
+        <div>
+            Welcome {{ name }}
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+            <h3>📚 View Courses</h3>
+            <p>Check available courses.</p>
+            <a href="/courses" class="btn">Go to Courses</a>
+        </div>
+
+        <div class="card">
+    <h3>📂 Study Material</h3>
+    <p>Download study materials and notes.</p>
+    <a href="/materials" class="btn">Go to Materials</a>
+</div>
+
+        <div class="card">
+            <h3>📖 View Syllabus</h3>
+            <p>Download semester syllabus PDFs.</p>
+            <a href="/syllabus" class="btn">Go to Syllabus</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

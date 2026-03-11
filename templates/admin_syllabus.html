@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Manage Syllabus</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#f4f6f9;
+            text-align:center;
+            padding:40px;
+        }
+
+        .card{
+            background:white;
+            padding:20px;
+            margin:15px auto;
+            width:400px;
+            border-radius:8px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .btn{
+            text-decoration:none;
+            background:#3498db;
+            color:white;
+            padding:8px 15px;
+            border-radius:5px;
+            display:inline-block;
+        }
+
+        .btn:hover{
+            background:#2980b9;
+        }
+
+        .back-btn{
+            background:#6c757d;
+        }
+
+        .back-btn:hover{
+            background:#5a6268;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>📖 Admin - Manage Syllabus</h2>
+
+<!-- ✅ FIRST YEAR -->
+<div class="card">
+    <h3>First Year (FY) - 2024-25</h3>
+    <a href="{{ url_for('static', filename='syllabus/BCA SNDT 2024-25 FY.pdf') }}" 
+       target="_blank" 
+       class="btn">
+       View PDF
+    </a>
+</div>
+
+<!-- ✅ SECOND YEAR -->
+<div class="card">
+    <h3>Second Year (SY)</h3>
+    <a href="{{ url_for('static', filename='syllabus/(BCA) SY.pdf') }}" 
+       target="_blank" 
+       class="btn">
+       View PDF
+    </a>
+</div>
+
+<!-- ✅ THIRD YEAR -->
+<div class="card">
+    <h3>Third Year (TY)</h3>
+    <a href="{{ url_for('static', filename='syllabus/Bca_syllabus TY.pdf') }}" 
+       target="_blank" 
+       class="btn">
+       View PDF
+    </a>
+</div>
+
+<br><br>
+
+<a href="/admin" class="btn back-btn">Back to Dashboard</a>
+
+</body>
+</html>

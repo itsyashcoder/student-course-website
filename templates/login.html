@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f2f2f2;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            margin:0;
+        }
+
+        .login-box{
+            background:white;
+            padding:30px;
+            width:320px;
+            border-radius:8px;
+            box-shadow:0 0 15px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        select, input{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+            border-radius:5px;
+            border:1px solid #ccc;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            background:#4CAF50;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#45a049;
+        }
+
+        .alert{
+            padding:10px;
+            margin-bottom:10px;
+            border-radius:5px;
+            font-size:14px;
+        }
+
+        .success{
+            background:#d4edda;
+            color:#155724;
+        }
+
+        .danger{
+            background:#f8d7da;
+            color:#721c24;
+        }
+
+        .link{
+            text-align:center;
+            margin-top:15px;
+        }
+
+        .link a{
+            text-decoration:none;
+            color:#4CAF50;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <h2>Login</h2>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {{ category }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="/login" method="POST">
+
+        <!-- Role Select -->
+        <select name="role" required>
+            <option value="">-- Select Login Type --</option>
+            <option value="student">Student</option>
+            <option value="admin">Admin</option>
+        </select>
+
+        <!-- Email -->
+        <input type="email" name="S_email" placeholder="Enter Email" required>
+
+        <!-- Password -->
+        <input type="password" name="password" placeholder="Enter Password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="link">
+        Don't have an account? <a href="/register">Register</a>
+    </div>
+</div>
+
+</body>
+</html>
